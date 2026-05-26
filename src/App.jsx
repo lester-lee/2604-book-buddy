@@ -12,7 +12,7 @@ export default function App() {
   return (
     // Routes looks at the URL and figures out which page to show
     <Routes>
-      // This Route wraps everything — it makes the Navbar show on every page
+      // This Route wraps everything and it makes the Navbar show on every page
       <Route element={<Layout />}>
         // When URL is "/" show the books list
         <Route path="/" element={<BooksPage />} />

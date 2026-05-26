@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./Auth/AuthContext";
 export default function Register() {
   // Grab the registerUser function from AuthContext
   const { registerUser } = useAuth();
@@ -29,7 +29,6 @@ export default function Register() {
   return (
     <section>
       <h1>Register</h1>
-      // When submitted, run our submitForm function
       <form action={submitForm}>
         <label>
           First Name <input type="text" name="firstname" required />
@@ -44,7 +43,6 @@ export default function Register() {
           Password <input type="password" name="password" required />
         </label>
         <button>Register</button>
-        // Only show this if there is an error
         {error && <p role="alert">{error}</p>}
       </form>
       <Link to="/login">Already have an account? Log in here.</Link>

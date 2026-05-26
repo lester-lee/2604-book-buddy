@@ -1,7 +1,7 @@
 // Link changes the URL without refreshing the whole page
 // useNavigate lets us redirect the user from inside a function
 import { Link, useNavigate } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "./auth/AuthContext";
 export default function Navbar() {
   // Grab the token to check if someone is logged in, and the logout function
   const { token, logoutUser } = useAuth();
@@ -16,10 +16,8 @@ export default function Navbar() {
   }
   return (
     <nav>
-      // Clicking "Book Buddy" always takes you to the home page
       <Link to="/">Book Buddy</Link>
       <Link to="/books">Books</Link>
-      // If the user is logged in, show Account and Log Out
       {token ? (
         <>
           <Link to="/account">My Account</Link>

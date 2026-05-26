@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "./auth/AuthContext";
 import { loadUserInfo, returnBook } from "../api/api";
 export default function AccountPage() {
   // Grab the token to check if someone is logged in
@@ -46,20 +46,16 @@ export default function AccountPage() {
       <h1>My Account</h1>
       {user && (
         <>
-          // Show the user's name and email
           <p>
             Name: {user.firstname} {user.lastname}
           </p>
           <p>Email: {user.email}</p>
           <h2>My Reservations</h2>
-          // If they have reservations, list them — otherwise show a message
           {user.reservations?.length > 0 ? (
             <ul>
               {user.reservations.map((res) => (
                 <li key={res.id}>
                   <p>{res.title}</p>
-                  // Clicking Return sends this reservation id to the API to
-                  delete it
                   <button onClick={() => clickReturn(res.id)}>Return</button>
                 </li>
               ))}

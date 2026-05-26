@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "./auth/AuthContext";
 import { loadOneBook, reserveBook } from "../api/api";
 export default function BookDetail() {
   // Read the id from the URL then if the URL is "/books/5" then id is "5"
@@ -39,7 +39,6 @@ export default function BookDetail() {
       <h1>{book.title}</h1>
       <p>{book.author}</p>
       {error && <p role="alert">{error}</p>}
-      // Only show the Reserve button if the user is logged in
       {token && (
         // The button is grayed out and unclickable if the book is already taken
         <button onClick={clickReserve} disabled={!book.available}>

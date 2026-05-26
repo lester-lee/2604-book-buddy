@@ -12,10 +12,8 @@ import { AuthProvider } from "./auth/AuthContext";
 // Find the div with id="root" in our HTML and tell React to take over that spot
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    // BrowserRouter goes on the outside so every part of the app can use the
     URL
     <BrowserRouter>
-      // AuthProvider goes here so every page can check login status
       <AuthProvider>
         <App />
       </AuthProvider>
