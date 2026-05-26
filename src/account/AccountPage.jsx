@@ -21,7 +21,7 @@ export default function AccountPage() {
     if (token) {
       getUserData();
     } else {
-      // Not logged in — nothing to load
+      // Not logged in, nothing to load
       setLoading(false);
     }
   }, [token]);
