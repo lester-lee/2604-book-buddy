@@ -1,12 +1,17 @@
-// Link changes the URL without refreshing the whole page
+// Link changes the URL without refreshing the page
 // useNavigate lets us redirect the user from inside a function
 import { Link, useNavigate } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+
+// Go up one level with .. to get out of components, then into auth
+import { useAuth } from "../auth/AuthContext";
+
 export default function Navbar() {
   // Grab the token to check if someone is logged in, and the logout function
   const { token, logoutUser } = useAuth();
+
   // Set up navigate so we can send the user home after logging out
   const goToPage = useNavigate();
+
   // This runs when the user clicks Log Out
   function clickLogOut() {
     // Wipe the token

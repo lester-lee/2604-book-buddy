@@ -12,7 +12,6 @@ import { AuthProvider } from "./auth/AuthContext";
 // Find the div with id="root" in our HTML and tell React to take over that spot
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    URL
     <BrowserRouter>
       <AuthProvider>
         <App />

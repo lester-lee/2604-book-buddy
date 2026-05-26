@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+// Go up one level with .. to get out of books, then into auth
+import { useAuth } from "../auth/AuthContext";
+// Go up one level with .. to get out of books, then into api
 import { loadOneBook, reserveBook } from "../api/api";
 export default function BookDetail() {
-  // Read the id from the URL then if the URL is "/books/5" then id is "5"
+  // Read the id out of the URL and if URL is "/books/5" then id is "5"
   const { id } = useParams();
-  // Grab the token to check if the user is logged in
   const { token } = useAuth();
+
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -38,9 +40,10 @@ export default function BookDetail() {
       <img src={book.coverimage} alt={book.title} />
       <h1>{book.title}</h1>
       <p>{book.author}</p>
+      <p>{book.description}</p>
       {error && <p role="alert">{error}</p>}
       {token && (
-        // The button is grayed out and unclickable if the book is already taken
+        // Button is grayed out if the book is already taken
         <button onClick={clickReserve} disabled={!book.available}>
           {book.available ? "Reserve" : "Unavailable"}
         </button>

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+// Go up one level with .. to get out of account, then into auth
+import { useAuth } from "../auth/AuthContext";
+// Go up one level with .. to get out of account, then into api
 import { loadUserInfo, returnBook } from "../api/api";
 export default function AccountPage() {
   // Grab the token to check if someone is logged in
@@ -14,15 +16,16 @@ export default function AccountPage() {
     setUser(data);
     setLoading(false);
   }
-  // When the page loads, fetch the user's data (only if they are logged in)
+  // When the page loads, fetch the user's data only if they are logged in
   useEffect(() => {
     if (token) {
       getUserData();
     } else {
-      // Not logged in so nothing to load
+      // Not logged in — nothing to load
       setLoading(false);
     }
   }, [token]);
+
   // This runs when the user clicks the Return button on a reservation
   async function clickReturn(reservationId) {
     await returnBook(token, reservationId);

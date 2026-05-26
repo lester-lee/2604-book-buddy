@@ -24,14 +24,13 @@ export default function BooksPage() {
     <section>
       <h1>All Books</h1>
       <ul>
-        // Loop through every book and show it as a clickable link
         {books.map((book) => (
           <li key={book.id}>
-            // Clicking a book takes you to that book's detail page
             <Link to={`/books/${book.id}`}>
               <img src={book.coverimage} alt={book.title} />
               <p>{book.title}</p>
               <p>{book.author}</p>
+              <p>{book.description}</p>
             </Link>
           </li>
         ))}
