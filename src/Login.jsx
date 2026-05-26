@@ -1,17 +1,13 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "./AuthContext";
-
 export default function Login() {
   // Grab the loginUser function from AuthContext
   const { loginUser } = useAuth();
-
   // Set up navigate so we can send the user to their account after logging in
   const goToPage = useNavigate();
-
   // error starts empty but if login fails we store the message here
   const [error, setError] = useState(null);
-
   // This runs when the user hits the Log In button
   async function submitForm(formData) {
     setError(null);
