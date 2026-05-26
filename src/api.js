@@ -37,7 +37,7 @@ export async function reserveBook(token, bookId) {
   if (!response.ok) throw new Error(data.message);
   return data;
 }
-// Tell the API to delete the reservation — this is how we return a book
+// Tell the API to delete the reservation, this is how we return a book
 export async function returnBook(token, reservationId) {
   const response = await fetch(`${API}/reservations/${reservationId}`, {
     method: "DELETE",
