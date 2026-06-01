@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { useAuth } from "../context/AuthContext";
 
 const API = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
@@ -52,23 +52,33 @@ export default function BookDetails() {
     }
   }
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
-  if (!book) return <p>Book not found.</p>;
+  if (loading) return <p className="info-text">Loading...</p>;
+  if (error) return <p className="info-text">{error}</p>;
+  if (!book) return <p className="info-text">Book not found.</p>;
 
   return (
-    <main>
-      <img src={book.coverimage} alt={book.title} />
-      <h1>{book.title}</h1>
-      <h2>{book.author}</h2>
-      <p>{book.description}</p>
+    <main className="page">
+      <img
+        className="book-detail__image"
+        src={book.coverimage}
+        alt={book.title}
+      />
+      <h1 className="page-title">{book.title}</h1>
+      <h2 className="book-detail__author">{book.author}</h2>
+      <p className="book-detail__description">{book.description}</p>
 
       {!token ? (
-        <Link to="/login">Log in to reserve</Link>
+        <Link className="text-link" to="/login">
+          Log in to reserve
+        </Link>
       ) : book.available ? (
-        <button onClick={handleReserve}>Reserve</button>
+        <button className="button" onClick={handleReserve}>
+          Reserve
+        </button>
       ) : (
-        <button disabled>Unavailable</button>
+        <button className="button" disabled>
+          Unavailable
+        </button>
       )}
     </main>
   );

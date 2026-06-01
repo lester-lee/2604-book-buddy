@@ -1,20 +1,19 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router";
 import { useAuth } from "../context/AuthContext";
 
 const API = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const { login } = useAuth();
+  const { setToken } = useAuth();
   const navigate = useNavigate();
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function loginAction(formData) {
     setError("");
+    const email = formData.get("email");
+    const password = formData.get("password");
 
     try {
       const response = await fetch(`${API}/users/login`, {
@@ -30,7 +29,7 @@ export default function Login() {
         return;
       }
 
-      await login(result.token);
+      setToken(result.token);
       navigate("/account");
     } catch {
       setError("Something went wrong. Please try again.");
@@ -38,35 +37,32 @@ export default function Login() {
   }
 
   return (
-    <main>
-      <h1>Log In</h1>
+    <main className="page">
+      <h1 className="page-title">Log In</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="info-text">{error}</p>}
 
-      <form onSubmit={handleSubmit}>
-        <label>
+      <form className="form" action={loginAction}>
+        <label className="form-label">
           Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <input className="form-input" type="email" name="email" />
         </label>
 
-        <label>
+        <label className="form-label">
           Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <input className="form-input" type="password" name="password" />
         </label>
 
-        <button type="submit">Log In</button>
+        <button className="button form__button" type="submit">
+          Log In
+        </button>
       </form>
 
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
+      <p className="info-text">
+        Don't have an account?{" "}
+        <Link className="text-link" to="/register">
+          Register
+        </Link>
       </p>
     </main>
   );

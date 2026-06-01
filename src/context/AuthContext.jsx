@@ -5,18 +5,24 @@ const API = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(null);
+  const [token, setToken] = useState(localStorage.getItem("token"));
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const savedToken = localStorage.getItem("token");
-    if (savedToken) {
-      setToken(savedToken);
-      fetchUser(savedToken);
+    if (token) {
+      fetchUser();
     }
-  }, []);
+  }, [token]);
 
-  async function fetchUser(token) {
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem("token", token);
+    } else {
+      localStorage.removeItem("token");
+    }
+  }, [token]);
+
+  async function fetchUser() {
     const response = await fetch(`${API}/users/me`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -24,20 +30,13 @@ export function AuthProvider({ children }) {
     setUser(result);
   }
 
-  async function login(newToken) {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
-    await fetchUser(newToken);
-  }
-
   function logout() {
-    localStorage.removeItem("token");
     setToken(null);
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ token, user, login, logout }}>
+    <AuthContext.Provider value={{ token, user, setToken, logout }}>
       {children}
     </AuthContext.Provider>
   );

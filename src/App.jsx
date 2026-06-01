@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router";
 import Navbar from "./components/Navbar";
 import Books from "./pages/Books";
 import BookDetails from "./pages/BookDetails";

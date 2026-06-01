@@ -1,25 +1,37 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const { token, logout } = useAuth();
 
   return (
-    <nav>
-      <Link to="/">Book Buddy</Link>
+    <nav className="navbar">
+      <NavLink className="navbar__brand" to="/" end>
+        Book Buddy
+      </NavLink>
 
-      <div>
-        <Link to="/books">Books</Link>
+      <div className="navbar__links">
+        <NavLink className="navbar__link" to="/books">
+          Books
+        </NavLink>
 
         {token ? (
           <>
-            <Link to="/account">Account</Link>
-            <button onClick={logout}>Log Out</button>
+            <NavLink className="navbar__link" to="/account">
+              Account
+            </NavLink>
+            <button className="navbar__button" onClick={logout}>
+              Log Out
+            </button>
           </>
         ) : (
           <>
-            <Link to="/login">Log In</Link>
-            <Link to="/register">Register</Link>
+            <NavLink className="navbar__link" to="/login">
+              Log In
+            </NavLink>
+            <NavLink className="navbar__link" to="/register">
+              Register
+            </NavLink>
           </>
         )}
       </div>
