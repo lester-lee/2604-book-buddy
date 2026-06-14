@@ -7,8 +7,8 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<BooksPage />} />
-        <Route />
-        <Route />
+        <Route path="/books" element={<BooksPage />} />
+        <Route path="/books/:id" element={<BookDetails />} />
       </Route>
     </Routes>
   );
