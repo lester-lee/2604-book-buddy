@@ -1,10 +1,12 @@
 import { Routes, Route } from "react-router";
+import Layout from "./layout/Layout";
+import BooksPage from 
 
 export default function App() {
   return (
     <Routes>
-      <Route>
-        <Route />
+      <Route element={<Layout />}>
+        <Route index element={<BooksPage />} />
         <Route />
         <Route />
       </Route>
