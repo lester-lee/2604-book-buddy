@@ -6,6 +6,7 @@ import BookDetails from "./books/BookDetails";
 import Register from "./auth/Register";
 import Login from "./auth/Login";
 import Account from "./auth/Account";
+import Error404 from "./Error404";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/account" element={<Account />} />
+        <Route path="*" element={<Error404 />} />
       </Route>
     </Routes>
   );
