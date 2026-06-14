@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (credentials) => {
-    const response = await fetch(API + "users/login", {
+    const response = await fetch(API + "/users/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
@@ -35,7 +35,26 @@ export function AuthProvider({ children }) {
 
   const logout = () => setToken(null);
 
-  const value = { token, register, login, logout };
+  const getAccount = async () => {
+    try {
+      const response = await fetch(API + "/users/me", {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer " + token,
+        },
+      });
+      if (!response.ok) {
+        throw Error("Failed to fetch account.");
+      }
+      const result = await response.json();
+      return result;
+    } catch (e) {
+      console.error(e);
+      return null;
+    }
+  };
+
+  const value = { token, register, login, logout, getAccount };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
