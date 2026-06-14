@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
+import { useAuth } from "../auth/AuthContext";
 import { getBook } from "../api/books";
+import { reserveBook } from "../api/reservations";
 
 export default function BookDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { token } = useAuth();
   const [book, setBook] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const syncBook = async () => {
@@ -14,15 +19,33 @@ export default function BookDetails() {
     syncBook();
   }, [id]);
 
+  const tryReserve = async (bookId) => {
+    setError(null);
+    try {
+      await reserveBook(token, bookId);
+      navigate("/account");
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
   if (!book) return <p>Loading...</p>;
 
   return (
     <article>
-      <img src={book.coverimage}></img>
+      <img src={book.coverimage} alt={book.title}></img>
       <h1>{book.title}</h1>
       <p>by {book.author}</p>
       <p>{book.description}</p>
-      {book.available && <p>Available</p>}
+      {book.available ? (
+        <>
+          <p>Available</p>
+          <button onClick={() => tryReserve(book.id)}>Check Out</button>
+          {error && <p role="alert">{error}</p>}
+        </>
+      ) : (
+        <p>Book is currently reserved</p>
+      )}
     </article>
   );
 }
