@@ -20,7 +20,22 @@ export function AuthProvider({ children }) {
     setToken(result.token);
   };
 
-  const value = { token, register };
+  const login = async (credentials) => {
+    const response = await fetch(API + "users/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw Error(result.message);
+    }
+    setToken(result.token);
+  };
+
+  const logout = () => setToken(null);
+
+  const value = { token, register, login, logout };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
