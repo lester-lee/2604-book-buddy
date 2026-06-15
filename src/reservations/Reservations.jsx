@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import "../css/Reservations.css";
 
 export default function Reservations({ reservations, tryReturn }) {
   return (

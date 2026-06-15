@@ -1,4 +1,4 @@
-#details {
+#book-details {
   padding: 1.5rem;
   background: #fcf8ef;
   border: 1px solid #e2d8c4;
@@ -6,7 +6,7 @@
   border-radius: 4px;
 }
 
-#details img {
+#book-details img {
   width: 140px;
   height: auto;
   display: block;
@@ -14,16 +14,27 @@
   border-radius: 2px;
 }
 
-#details h1 {
+#book-details h1 {
   border: none;
   padding-bottom: 0;
 }
 
-#details p {
+#book-details p {
   margin-bottom: 0.75rem;
   color: #4a564d;
 }
 
-#details button {
+#book-details button {
   margin-top: 0.5rem;
+}
+
+#reserved {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-style: italic;
+  color: #8a5a2d;
+  background: #f3e6d4;
+  border: 1px solid #e0cbab;
+  border-radius: 3px;
 }
