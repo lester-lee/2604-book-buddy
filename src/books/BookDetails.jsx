@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import { getBook } from "../api/books";
 import { reserveBook } from "../api/reservations";
+import "../css/BookDetails.css";
 
 export default function BookDetails() {
   const { id } = useParams();

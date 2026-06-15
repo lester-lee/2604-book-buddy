@@ -1,0 +1,29 @@
+#details {
+  padding: 1.5rem;
+  background: #fcf8ef;
+  border: 1px solid #e2d8c4;
+  border-left: 4px solid #c17a44;
+  border-radius: 4px;
+}
+
+#details img {
+  width: 140px;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+  border-radius: 2px;
+}
+
+#details h1 {
+  border: none;
+  padding-bottom: 0;
+}
+
+#details p {
+  margin-bottom: 0.75rem;
+  color: #4a564d;
+}
+
+#details button {
+  margin-top: 0.5rem;
+}
