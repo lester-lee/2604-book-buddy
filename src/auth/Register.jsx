@@ -38,7 +38,7 @@ export default function Register() {
           Email <input type="text" name="email" required />
         </label>
         <label>
-          Password <input type="text" name="password" required />
+          Password <input type="password" name="password" required />
         </label>
         <button>Register</button>
         {error && <p role="alert">{error}</p>}
