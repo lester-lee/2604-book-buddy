@@ -1,0 +1,27 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid #e2d8c4;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#brand {
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2f4a3a;
+}
+
+#brand::after {
+  content: " 🕮";
+  color: #c17a44;
+}
+
+header nav {
+  display: flex;
+  gap: 1.25rem;
+}
