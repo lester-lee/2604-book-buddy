@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 1rem;
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: #33403a;
+  line-height: 1.6;
+  background-color: #f4ecdb;
+  background-image: radial-gradient(ellipse at top, #fbf5e8 0%, #f0e6d2 70%);
+}
+
+#root {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: "Fraunces", serif;
+  font-size: 2rem;
+  color: #2f4a3a;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #d8a26a;
+  padding-bottom: 0.4rem;
+}
+
+h2 {
+  font-family: "Fraunces", serif;
+  font-size: 1.4rem;
+  color: #2f4a3a;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-style: italic;
+  font-weight: normal;
+  color: #6b7a6e;
+  font-size: 0.95rem;
+}
+
+a {
+  color: #9c5a2d;
+  text-decoration: none;
+}
+
+a:hover,
+a.active {
+  cursor: pointer;
+  text-decoration: underline;
+}
