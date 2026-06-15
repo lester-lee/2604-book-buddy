@@ -18,7 +18,7 @@ export default function Register() {
     const password = formData.get("password");
     try {
       await register({ firstname, lastname, email, password });
-      navigate("/books");
+      navigate("/account");
     } catch (e) {
       setError(e.message);
     }

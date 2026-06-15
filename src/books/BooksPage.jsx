@@ -6,12 +6,11 @@ import BooksList from "./BooksList";
 export default function BooksPage() {
   const [books, setBooks] = useState([]);
 
-  const syncBooks = async () => {
-    const data = await getBooks();
-    setBooks(data);
-  };
-
   useEffect(() => {
+    const syncBooks = async () => {
+      const data = await getBooks();
+      setBooks(data);
+    };
     syncBooks();
   }, []);
 
