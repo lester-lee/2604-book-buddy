@@ -16,7 +16,7 @@ export default function BooksPage() {
 
   return (
     <>
-      <h1>Books</h1>
+      <h1>Catalog</h1>
       <BooksList books={books} />
     </>
   );

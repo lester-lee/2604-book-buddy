@@ -32,7 +32,7 @@ export default function BookDetails() {
   if (!book) return <p>Loading...</p>;
 
   return (
-    <article>
+    <article id="book-details">
       <img src={book.coverimage} alt={book.title}></img>
       <h1>{book.title}</h1>
       <p>by {book.author}</p>
@@ -44,7 +44,7 @@ export default function BookDetails() {
           {error && <p role="alert">{error}</p>}
         </>
       ) : (
-        <p>Book is currently reserved</p>
+        <p id="reserved">Book is currently reserved</p>
       )}
     </article>
   );

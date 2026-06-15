@@ -5,7 +5,7 @@ export default function Navbar() {
   const { token, logout } = useAuth();
   return (
     <header>
-      <p>Book Buddy</p>
+      <p id="brand">Book Buddy</p>
       <nav>
         <NavLink to="/">Books</NavLink>
         {token ? (

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 export default function BooksList({ books }) {
   return (
-    <ul>
+    <ul id="books-list">
       {books.map((book) => (
         <BookListItem key={book.id} book={book} />
       ))}
@@ -13,7 +13,15 @@ export default function BooksList({ books }) {
 function BookListItem({ book }) {
   return (
     <li>
-      <Link to={"/books/" + book.id}>{book.name}</Link>
+      <figure>
+        <img src={book.coverimage} alt={`Cover image of ${book.title}`} />
+      </figure>
+      <div>
+        <h2>
+          <Link to={"/books/" + book.id}>{book.title}</Link>
+        </h2>
+        <h3>by {book.author}</h3>
+      </div>
     </li>
   );
 }

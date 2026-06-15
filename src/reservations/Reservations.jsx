@@ -3,7 +3,7 @@ import { Link } from "react-router";
 export default function Reservations({ reservations, tryReturn }) {
   return (
     <section>
-      <ul>
+      <ul id="reservations">
         {reservations.map((reservation) => (
           <ReservationListItem
             key={reservation.id}
