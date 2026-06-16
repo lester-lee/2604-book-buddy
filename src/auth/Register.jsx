@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import { useNavigate } from "react-router";
-
+/*Receive register data from authContext, errors in STATE
+Retrieve email and password. Path to books page if registration
+succeeds. */
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -17,6 +19,8 @@ export default function Register() {
       setError(e.message);
     }
   };
+  /*Render the registration form
+  Associate registration with login page */
   return (
     <>
         <h1>Register for an account</h1>
