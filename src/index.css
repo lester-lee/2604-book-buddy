@@ -1,0 +1,82 @@
+header {
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+a:hover {
+    text-decoration:underline;
+}
+
+h3 {
+    font-size: 25px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+main {
+    max-width: 700;
+    margin: 0 auto;
+}
+.title {
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 18px;
+    color: gold;
+}
+.title img {
+    width: auto;
+    height: 30px;
+}
+
+
+.book-card {
+    margin-bottom: 1rem;
+    background: whitesmoke;
+    padding: 1rem;
+    text-align: center;
+    max-width: 500px;
+    list-style: none;
+    
+}
+.book-card img {
+    height: 100px;
+}
+
+.book-card h3 {
+    color: gold;
+    margin-bottom: 0.5rem;
+
+}
+.book-card a {
+    text-decoration: none;
+}
+
+.book-title:hover {
+    text-decoration: underline;
+}
+
+body {
+    display: flex;
+    margin: auto;
+    max-width: 500px;
+}
+.account {
+    color: red;
+    text-decoration: none;
+}
+.reserved img {
+    width: 150px;
+    margin-right: 100px;
+    
+}
+
+.accounts-page {
+    max-width: 500px;
+    margin: 1rem auto;
+    gap: 1rem;
+    text-align: left;
+}
