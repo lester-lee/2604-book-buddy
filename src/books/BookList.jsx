@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-
+/* Used to show list of all books in catalog
+.map used for new/updated array to be returned. */
 export default function BookList({ books }) {
   return (
     <ul>
@@ -9,7 +10,8 @@ export default function BookList({ books }) {
     </ul>
   );
 }
-
+/* One single book is rendered with specific contents of each book
+displayed */
 function BookListItem({ book }) {
 
     return (
