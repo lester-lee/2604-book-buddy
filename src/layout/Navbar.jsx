@@ -1,14 +1,15 @@
 import { useAuth } from "../auth/AuthContext";
 import { Link } from "react-router";
-
+/*Shows different links based on if user is logged in
+or not.
+ */
 export default function Navbar() {
     const { token, logout } = useAuth();
     
     return (
         <header>
             <Link to="/" className="title">
-                <img src="/books.png" alt="Book Buddy" />
-                <span>Book Buddy</span>
+                
             </Link>
             <nav>
                 <Link to="/">Books</Link>
