@@ -56,8 +56,8 @@ export default function Account() {
         return <p>Loading...</p>;
     }
     /*Final section of reservation list
-    Loop through array of reserved books, props 
-    are implemented to display contents of each selected 
+    Loop through array of reserved books data
+    is implemented to display contents of each selected 
     book that is reserved */
     return (
         <>  
