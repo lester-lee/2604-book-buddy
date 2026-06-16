@@ -72,6 +72,5 @@ export async function getAccount(token) {
     });
 
     const result = await response.json();
-    console.log(result);
     return result;
 }
